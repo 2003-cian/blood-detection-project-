@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | Blood Detector</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-100 flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="bg-gray-900/80 text-white sticky top-0 z-50 shadow-md">
+      <div
+        class="container mx-auto flex flex-col md:flex-row items-center justify-between p-4"
+      >
+        <div class="flex items-center space-x-4 mb-4 md:mb-0">
+          <img
+            src="image2.webp"
+            alt="Blood Detector Logo"
+            class="h-12 w-auto"
+          />
+          <h1 class="text-2xl font-bold tracking-wide">BLOOD DETECTOR</h1>
+        </div>
+        <nav>
+          <ul
+            class="flex flex-wrap justify-center space-x-4 md:space-x-6 text-lg font-medium"
+          >
+            <li>
+              <a href="index.html" class="hover:text-blue-400">Home</a>
+            </li>
+            <li>
+              <a href="services.html" class="hover:text-blue-400">Services</a>
+            </li>
+            <li>
+              <a href="blog.html" class="hover:text-blue-400">Blog</a>
+            </li>
+            <li>
+              <a href="about.html" class="hover:text-blue-400">About</a>
+            </li>
+            <li>
+              <a href="contact.html" class="hover:text-blue-400">Contact</a>
+            </li>
+            <li>
+              <a href="chatboot.html" class="hover:text-blue-400">Chatbot</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Container with a left-to-right layout -->
+    <main
+      class="flex-grow flex items-center justify-center p-4 md:p-10 relative z-10"
+    >
+      <div
+        class="flex flex-col md:flex-row items-center justify-center w-full max-w-4xl"
+      >
+        <!-- Image Container: styled to align left with a right margin -->
+        <div class="image-container flex-shrink-0 md:mr-12 mb-8 md:mb-0">
+          <img
+            src="image3.webp"
+            alt="Blood Detector Logo"
+            class="h-48 w-auto md:h-64"
+          />
+        </div>
+
+        <!-- Signup Form Container -->
+        <div
+          class="bg-white rounded-xl shadow-2xl p-8 md:p-12 w-full max-w-md text-center"
+        >
+          <div class="mb-8">
+            <h2 class="text-3xl font-bold mt-4 text-gray-800">
+              Create an Account
+            </h2>
+          </div>
+          <div class="space-y-6">
+            <input
+              type="text"
+              id="username"
+              placeholder="Username"
+              class="w-full p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300"
+            />
+            <input
+              type="password"
+              id="password"
+              placeholder="Password"
+              class="w-full p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300"
+            />
+            <button
+              id="signup-button"
+              class="w-full p-4 bg-blue-500 text-white font-bold rounded-lg hover:bg-blue-600 transition duration-300"
+            >
+              Sign Up
+            </button>
+          </div>
+          <div class="flex justify-center items-center mt-6 text-sm text-gray-600">
+            <p>Already have an account? <a href="login.html" class="text-blue-500 hover:underline">Log in</a></p>
+          </div>
+          <!-- Message container for signup feedback -->
+          <div id="message-container" class="mt-4 text-center"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/80 text-white text-center py-6 relative z-10">
+      <div class="container mx-auto">
+        <p class="mb-2 text-lg">Follow us on</p>
+        <ul class="flex justify-center space-x-8 text-xl mb-4">
+          <li>
+            <a href="#" class="hover:text-blue-400"
+              ><i class="fab fa-facebook"></i
+            ></a>
+          </li>
+          <li>
+            <a href="#" class="hover:text-blue-400"
+              ><i class="fab fa-twitter"></i
+            ></a>
+          </li>
+          <li>
+            <a href="#" class="hover:text-blue-400"
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </li>
+        </ul>
+        <p class="text-sm">&copy; 2025 Blood Detector. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Tailwind Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'blue-400': '#3b82f6',
+              'gray-900': '#111827',
+              'gray-100': '#f3f4f6',
+            },
+          },
+        },
+      };
+    </script>
+
+    <script>
+      // Client-side JavaScript for signup form submission
+      document.addEventListener('DOMContentLoaded', () => {
+        const signupButton = document.getElementById('signup-button');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const messageContainer = document.getElementById('message-container');
+
+        // Function to display messages to the user
+        function showMessage(message, type) {
+          messageContainer.textContent = message;
+          messageContainer.classList.remove('text-green-500', 'text-red-500');
+          if (type === 'success') {
+            messageContainer.classList.add('text-green-500');
+          } else if (type === 'error') {
+            messageContainer.classList.add('text-red-500');
+          }
+        }
+
+        signupButton.addEventListener('click', async () => {
+          const username = usernameInput.value.trim();
+          const password = passwordInput.value.trim();
+
+          if (username === '' || password === '') {
+            showMessage('Please enter a username and password.', 'error');
+            return;
+          }
+
+          showMessage('Signing up...', 'info');
+
+          try {
+            const response = await fetch('signup.php', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ username, password }),
+            });
+
+            const result = await response.json();
+
+            if (result.status === 'success') {
+              showMessage('Registration successful', 'success');
+              setTimeout(() => {
+                window.location.href = 'login.html';
+              }, 2000); // Redirect after 2 seconds
+            } else {
+              showMessage(result.message, 'error');
+            }
+          } catch (error) {
+            console.error('Error:', error);
+            showMessage('An error occurred during signup. Please try again later.', 'error');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+

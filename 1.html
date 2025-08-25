@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Detector</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" 
+    rel="stylesheet" 
+  />
+
+  <!-- Font Awesome -->
+  <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" 
+  />
+
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+    }
+
+    /* Background video */
+    .video-background {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .video-background video {
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .video-background::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: white;
+    }
+    .btn-primary {
+      background: #3b82f6;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: scale(1.05);
+    }
+    .btn-secondary {
+      background: #6b7280;
+    }
+    .btn-secondary:hover {
+      background: #4b5563;
+      transform: scale(1.05);
+    }
+    .btn i {
+      margin-right: 0.5rem;
+    }
+    /* Header and Footer */
+    header, footer {
+      background: rgba(31, 41, 55, 0.8);
+      backdrop-filter: blur(10px);
+    }
+    header a, footer a {
+      color: #f3f4f6;
+      transition: color 0.3s ease;
+    }
+    main {
+      position: relative;
+      z-index: 10;
+      padding-bottom:500px;
+      margin-bottom:500px;
+    }
+    main h2 {
+      margin-bottom:800px;
+    }
+    main p {
+      margin-bottom: 600px;
+    }
+    header h1 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      padding-right:650px;
+    } 
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Video Background -->
+  <div class="video-background">
+    <video autoplay muted loop playsinline>
+      <source src="Red Blood cells flowing - 4K background video - Medical background animation(1).mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-gray-900/80 text-white sticky top-0 z-50 shadow-md">
+    <div class="container mx-auto flex flex-col md:flex-row items-center justify-between p-4">
+        <img src="image2.webp" alt="Blood Detector Logo" class="h-12 w-auto mb-2 md:mb-0" />
+      <h1 class="text-3xl font-bold tracking-wide">BLOOD DETECTOR</h1>
+      <nav class="mt-4 md:mt-0">
+        <ul class="flex flex-wrap justify-center space-x-6 text-lg font-medium">
+          <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+          <li><a href="services.html" class="hover:text-blue-400">Services</a></li>
+          <li><a href="blog.html" class="hover:text-blue-400">Blog</a></li>
+          <li><a href="about.html" class="hover:text-blue-400">About</a></li>
+          <li><a href="contact.html" class="hover:text-blue-400">Contact</a></li>
+          <li><a href="chatboot.html" class="hover:text-blue-400">Chatbot</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container mx-auto p-4 md:p-10 relative z-10 text-center">
+    <h2 class="text-4xl font-extrabold mb-6 text-yellow-400" style="margin-top: 200px;">
+      WELCOME TO BLOOD DETECTOR
+    </h2>
+    <p class="text-lg text-yellow-300 mb-8" style="margin-top:50px;">
+      Your go-to resource for understanding and managing blood health.  
+      We are here to help you detect and analyze with precision.
+    </p>
+    <div class="flex flex-col md:flex-row justify-center gap-4" style="margin-top:100px;">
+      <a href="login.html" class="btn btn-primary">Get Started</a>
+      <a href="about.html" class="btn btn-secondary">More Info</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900/80 text-white text-center py-6 relative z-10">
+    <div class="container mx-auto">
+      <p class="mb-2 text-lg">Follow us on</p>
+      <ul class="flex justify-center space-x-8 text-xl mb-4">
+        <li><a href="#" class="hover:text-blue-400"><i class="fab fa-facebook"></i></a></li>
+        <li><a href="#" class="hover:text-blue-400"><i class="fab fa-twitter"></i></a></li>
+        <li><a href="#" class="hover:text-blue-400"><i class="fab fa-instagram"></i></a></li>
+      </ul>
+      <p class="text-sm">&copy; 2025 Blood Detector. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

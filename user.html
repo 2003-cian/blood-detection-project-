@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blood Detector Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Chart.js for the result chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6;
+      }
+      .loader {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      /* Custom active nav link style */
+      .active-nav {
+        background-color: #dbeafe; /* blue-100 */
+        color: #1e40af; /* blue-800 */
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body class="flex flex-col min-h-screen transition-colors duration-500">
+    <!-- Header -->
+    <header class="bg-gray-900/80 text-white sticky top-0 z-50 shadow-md">
+      <div
+        class="container mx-auto flex flex-col md:flex-row items-center justify-between p-4"
+      >
+        <div class="flex items-center space-x-4 mb-4 md:mb-0">
+          <!-- Placeholder for image, as external links don't work in this environment -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 rounded-full text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944c-3.132 0-6.096 1.424-8.067 3.824a1.99 1.99 0 00-.546 2.067l.388 1.071c.421 1.16.574 2.457.447 3.754-.108 1.144-.43 2.274-.96 3.332-1.396 2.72-4.14 4.54-7.233 4.54-1.928 0-3.795-.815-5.118-2.26L2 15a4.004 4.004 0 004 4h12a4.004 4.004 0 004-4l-.004-.001-.005.002z" />
+          </svg>
+          <h1 class="text-2xl font-bold tracking-wide">BLOOD DETECTOR</h1>
+        </div>
+        <nav>
+          <ul
+            class="flex flex-wrap justify-center space-x-4 md:space-x-6 text-lg font-medium"
+          >
+            <li>
+              <a href="#dashboard" class="nav-link hover:text-blue-400 active-nav" data-section="dashboard">Home</a>
+            </li>
+            <li>
+              <a href="#upload-image" class="nav-link hover:text-blue-400" data-section="upload-image">Detect</a>
+            </li>
+            <li>
+              <a href="#result-page" class="nav-link hover:text-blue-400" data-section="result-page">Result</a>
+            </li>
+            <li>
+              <a href="#history" class="nav-link hover:text-blue-400" data-section="history">History</a>
+            </li>
+            <li>
+              <a href="#profile" class="nav-link hover:text-blue-400" data-section="profile">Profile</a>
+            </li>
+            <li>
+              <a href="#settings" class="nav-link hover:text-blue-400" data-section="settings">Settings</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow flex flex-col md:flex-row p-4 md:p-10 relative z-10 space-y-8 md:space-y-0 md:space-x-8">
+      <!-- Sidebar -->
+      <aside class="w-full md:w-1/4 bg-white rounded-xl shadow-lg p-6">
+        <nav class="space-y-4">
+          <a
+            href="#"
+            class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-700 hover:bg-blue-100 hover:text-blue-700 transition duration-200 font-medium active-nav"
+            data-section="dashboard"
+          >
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+          <a
+            href="#"
+            class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-700 hover:bg-blue-100 hover:text-blue-700 transition duration-200 font-medium"
+            data-section="upload-image"
+          >
+            <i class="fas fa-upload"></i>
+            <span>Upload Image</span>
+          </a>
+          <a
+            href="#"
+            class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-700 hover:bg-blue-100 hover:text-blue-700 transition duration-200 font-medium"
+            data-section="result-page"
+          >
+            <i class="fas fa-flask"></i>
+            <span>Analysis Result</span>
+          </a>
+          <a
+            href="#"
+            class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-700 hover:bg-blue-100 hover:text-blue-700 transition duration-200 font-medium"
+            data-section="history"
+          >
+            <i class="fas fa-history"></i>
+            <span>Analysis History</span>
+          </a>
+          <a
+            href="#"
+            class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-700 hover:bg-blue-100 hover:text-blue-700 transition duration-200 font-medium"
+            data-section="profile"
+          >
+            <i class="fas fa-user-circle"></i>
+            <span>Profile</span>
+          </a>
+          <a
+            href="#"
+            class="nav-link flex items-center space-x-3 p-3 rounded-lg text-gray-700 hover:bg-blue-100 hover:text-blue-700 transition duration-200 font-medium"
+            data-section="settings"
+          >
+            <i class="fas fa-cogs"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Content Section -->
+      <section class="flex-grow bg-white rounded-xl shadow-lg p-8">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="content-section">
+          <h2 class="text-3xl font-bold mb-6 text-gray-800">
+            Welcome to your Dashboard
+          </h2>
+          <!-- Placeholder for image -->
+          <div class="mb-6 flex justify-center">
+            <div class="rounded-lg shadow-md w-full max-w-2xl h-64 bg-gray-200 flex items-center justify-center text-gray-500">
+              <i class="fas fa-microscope text-5xl"></i>
+            </div>
+          </div>
+          <p class="text-gray-600 mb-6">
+            Here you can view a summary of your activities, recent analysis results, and quick links to manage your account.
+          </p>
+          <h3 class="text-2xl font-semibold mb-4 text-gray-800">The Importance of STEM</h3>
+          <p class="text-gray-700 mb-4">
+            **STEM**, which stands for **Science, Technology, Engineering, and Mathematics**, is at the core of innovation and modern healthcare. The ability to automatically detect blood types from images, as our application does, is a direct result of these fields working together.
+          </p>
+          <p class="text-gray-700 mb-6">
+            **Science** provides the fundamental understanding of blood biology and immunology. **Technology** and **Engineering** allow us to build the algorithms and software that analyze complex images. Finally, **Mathematics** provides the statistical models and computational frameworks needed to make accurate predictions. By embracing STEM, we can create powerful tools that improve health outcomes and make medical analysis more accessible.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+            <div class="bg-blue-500 text-white rounded-xl p-6 shadow-md">
+              <h3 class="text-xl font-semibold mb-2">Recent Result</h3>
+              <p class="text-3xl font-bold" id="dashboard-recent-result">--</p>
+            </div>
+            <div class="bg-green-500 text-white rounded-xl p-6 shadow-md">
+              <h3 class="text-xl font-semibold mb-2">Total Analyses</h3>
+              <p class="text-3xl font-bold" id="dashboard-total-analyses">0</p>
+            </div>
+            <div class="bg-purple-500 text-white rounded-xl p-6 shadow-md">
+              <h3 class="text-xl font-semibold mb-2">Account Status</h3>
+              <p class="text-3xl font-bold" id="dashboard-account-status">Active</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Upload Section -->
+        <div id="upload-image" class="content-section hidden">
+          <h2 class="text-3xl font-bold mb-6 text-gray-800">
+            Blood Type Detector
+          </h2>
+          <p class="text-gray-600 mb-8">
+            Upload an image of a blood sample to detect the blood type. The full report will be available on the Result page.
+          </p>
+          <form id="upload-form" class="space-y-6">
+            <label
+              for="image-upload"
+              class="cursor-pointer bg-blue-500 text-white p-4 rounded-lg hover:bg-blue-600 transition duration-300 inline-block"
+            >
+              <i class="fas fa-cloud-upload-alt mr-2"></i> Choose Image
+            </label>
+            <input
+              type="file"
+              id="image-upload"
+              name="image"
+              accept=".jpg, .jpeg, .png, .bmp"
+              class="hidden"
+            />
+            <button
+              type="submit"
+              id="detect-button"
+              class="w-full md:w-auto p-4 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition duration-300"
+            >
+              <i class="fas fa-microscope mr-2"></i> Detect Blood Type
+            </button>
+          </form>
+          <div id="results-container" class="mt-8">
+            <div
+              id="image-preview-container"
+              class="mb-6 flex justify-center items-center h-64 border-2 border-dashed border-gray-300 rounded-lg overflow-hidden"
+            >
+              <span id="preview-text" class="text-gray-400 text-lg">Image preview will appear here.</span>
+              <img
+                id="image-preview"
+                src="#"
+                alt="Image Preview"
+                class="hidden h-full w-auto object-cover"
+              />
+            </div>
+            <div id="status-message" class="text-xl font-medium text-gray-700"></div>
+          </div>
+        </div>
+
+        <!-- Analysis Result Section -->
+        <div id="result-page" class="content-section hidden">
+          <h2 class="text-3xl font-bold mb-6 text-gray-800">
+            Analysis Result
+          </h2>
+          <div id="result-content" class="space-y-6">
+            <p class="text-gray-600">
+              The analysis is complete. Here are the detailed findings for the uploaded blood sample.
+            </p>
+            <div class="bg-gray-50 rounded-lg p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-semibold text-gray-800">Detected Blood Type</h3>
+                <p class="text-4xl font-bold text-green-600" id="result-blood-type">--</p>
+              </div>
+              <div class="flex items-center justify-between">
+                <p class="text-lg font-medium text-gray-700">Confidence Score:</p>
+                <p class="text-2xl font-bold text-blue-600" id="result-confidence">--%</p>
+              </div>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-6 shadow-sm">
+              <h3 class="text-xl font-semibold text-gray-800 mb-4">Probability Distribution</h3>
+              <canvas id="probability-chart"></canvas>
+            </div>
+          </div>
+          <div id="no-result-message" class="hidden">
+            <p class="text-center text-gray-500 mt-8">No analysis results to display. Please upload an image first.</p>
+          </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profile" class="content-section hidden">
+          <h2 class="text-3xl font-bold mb-6 text-gray-800">Profile Management</h2>
+          <div class="bg-gray-50 rounded-lg p-6 shadow-sm">
+            <div class="flex items-center space-x-4 mb-4">
+              <i class="fas fa-user-circle text-4xl text-gray-400"></i>
+              <div>
+                <p class="text-lg font-medium text-gray-800">Name:</p>
+                <p class="text-xl font-bold text-gray-900" id="profile-name">Loading...</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4 mb-4">
+              <i class="fas fa-envelope text-4xl text-gray-400"></i>
+              <div>
+                <p class="text-lg font-medium text-gray-800">Email:</p>
+                <p class="text-xl font-bold text-gray-900" id="profile-email">Loading...</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <i class="fas fa-calendar-alt text-4xl text-gray-400"></i>
+              <div>
+                <p class="text-lg font-medium text-gray-800">Member Since:</p>
+                <p class="text-xl font-bold text-gray-900" id="profile-member-since">Loading...</p>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 text-gray-600">
+            This section shows your basic profile information.
+          </p>
+        </div>
+
+        <!-- History Section -->
+        <div id="history" class="content-section hidden">
+          <h2 class="text-3xl font-bold mb-6 text-gray-800">Analysis History</h2>
+          <div class="overflow-x-auto bg-gray-50 rounded-lg shadow-sm">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-100">
+                <tr>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Date
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Image Preview
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Predicted Type
+                  </th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Confidence
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body" class="bg-white divide-y divide-gray-200">
+                <!-- Rows will be added dynamically via JavaScript -->
+                <tr>
+                  <td colspan="4" class="text-center py-4 text-gray-500">No analysis history yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 text-gray-600">
+            This is a log of your past analysis results. The table will be automatically populated as you use the detector.
+          </p>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="content-section hidden">
+          <h2 class="text-3xl font-bold mb-6 text-gray-800">Settings</h2>
+          <div class="bg-gray-50 rounded-lg p-6 shadow-sm mb-6">
+            <h3 class="text-xl font-semibold mb-4 text-gray-800">Appearance</h3>
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between space-y-4 md:space-y-0">
+              <p class="text-lg font-medium text-gray-700">Change Background Color:</p>
+              <div class="flex space-x-4">
+                <button class="bg-gray-100 w-12 h-12 rounded-full border-2 border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 color-picker" data-color="#f3f4f6" title="Light Gray"></button>
+                <button class="bg-blue-100 w-12 h-12 rounded-full border-2 border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 color-picker" data-color="#dbeafe" title="Light Blue"></button>
+                <button class="bg-teal-100 w-12 h-12 rounded-full border-2 border-teal-400 focus:outline-none focus:ring-2 focus:ring-blue-500 color-picker" data-color="#ccfbf1" title="Light Teal"></button>
+                <button class="bg-zinc-800 w-12 h-12 rounded-full border-2 border-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-500 color-picker" data-color="#27272a" title="Dark Mode"></button>
+              </div>
+            </div>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-6 shadow-sm space-y-6">
+            <h3 class="text-xl font-semibold mb-4 text-gray-800">Account Security</h3>
+            <div>
+              <button id="change-password-btn" class="w-full md:w-auto p-4 bg-gray-700 text-white font-bold rounded-lg hover:bg-gray-800 transition duration-300">
+                <i class="fas fa-lock mr-2"></i> Change Password
+              </button>
+            </div>
+            <div>
+              <button id="edit-profile-btn" class="w-full md:w-auto p-4 bg-gray-700 text-white font-bold rounded-lg hover:bg-gray-800 transition duration-300">
+                <i class="fas fa-edit mr-2"></i> Edit Profile
+              </button>
+            </div>
+            <!-- Added Logout Button -->
+            <div>
+              <button id="logout-btn" class="w-full md:w-auto p-4 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition duration-300">
+                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+              </button>
+            </div>
+          </div>
+          <!-- Message box for password/profile changes -->
+          <div id="message-box" class="mt-6 p-4 rounded-lg hidden"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900/80 text-white text-center py-6 relative z-10">
+      <div class="container mx-auto">
+        <p class="mb-2 text-lg">Follow us on</p>
+        <ul class="flex justify-center space-x-8 text-xl mb-4">
+          <li>
+            <a href="#" class="hover:text-blue-400"
+              ><i class="fab fa-facebook"></i
+            ></a>
+          </li>
+          <li>
+            <a href="#" class="hover:text-blue-400"
+              ><i class="fab fa-twitter"></i
+            ></a>
+          </li>
+          <li>
+            <a href="#" class="hover:text-blue-400"
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </li>
+        </ul>
+        <p class="text-sm">&copy; 2025 Blood Detector. All rights reserved.</p>
+      </div>
+    </footer>
+    
+    <!-- Tailwind Config and JavaScript -->
+    <script>
+      // Configure Tailwind JIT compiler with custom colors
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'blue-400': '#3b82f6',
+              'gray-900': '#111827',
+              'gray-100': '#f3f4f6',
+              'zinc-800': '#27272a',
+              'teal-100': '#ccfbf1',
+              'blue-100': '#dbeafe',
+            },
+          },
+        },
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Mock user data to simulate a registered user from 'signup.html'
+        const currentUser = {
+          name: "Jane Smith",
+          email: "jane.smith@example.com",
+          memberSince: "August 21, 2024"
+        };
+        
+        // Storage for analysis history
+        let analysisHistory = [];
+
+        // DOM elements
+        const navLinks = document.querySelectorAll('.nav-link');
+        const contentSections = document.querySelectorAll('.content-section');
+        const uploadForm = document.getElementById('upload-form');
+        const imageUpload = document.getElementById('image-upload');
+        const imagePreview = document.getElementById('image-preview');
+        const previewText = document.getElementById('preview-text');
+        const statusMessage = document.getElementById('status-message');
+        const detectButton = document.getElementById('detect-button');
+        const colorPickers = document.querySelectorAll('.color-picker');
+        const messageBox = document.getElementById('message-box');
+        const historyTableBody = document.getElementById('history-table-body');
+        const resultBloodType = document.getElementById('result-blood-type');
+        const resultConfidence = document.getElementById('result-confidence');
+        const resultPage = document.getElementById('result-page');
+        const resultContent = document.getElementById('result-content');
+        const noResultMessage = document.getElementById('no-result-message');
+        const dashboardRecentResult = document.getElementById('dashboard-recent-result');
+        const dashboardTotalAnalyses = document.getElementById('dashboard-total-analyses');
+        const logoutButton = document.getElementById('logout-btn');
+        let probabilityChart;
+
+        // Function to show a message in the dedicated message box
+        function showMessage(text, type = 'success') {
+          messageBox.textContent = text;
+          messageBox.classList.remove('hidden', 'bg-red-200', 'text-red-800', 'bg-green-200', 'text-green-800');
+          if (type === 'success') {
+            messageBox.classList.add('bg-green-200', 'text-green-800');
+          } else if (type === 'error') {
+            messageBox.classList.add('bg-red-200', 'text-red-800');
+          }
+          messageBox.classList.remove('hidden');
+        }
+
+        // Initialize user details from mock data
+        function initializeProfile() {
+          document.getElementById('profile-name').textContent = currentUser.name;
+          document.getElementById('profile-email').textContent = currentUser.email;
+          document.getElementById('profile-member-since').textContent = currentUser.memberSince;
+        }
+
+        // Initialize theme from localStorage
+        function initializeTheme() {
+          const savedColor = localStorage.getItem('themeColor');
+          if (savedColor) {
+            document.body.style.backgroundColor = savedColor;
+          }
+        }
+
+        // Function to update the history table
+        function updateHistoryTable() {
+            historyTableBody.innerHTML = ''; // Clear existing rows
+            if (analysisHistory.length === 0) {
+              const noDataRow = document.createElement('tr');
+              noDataRow.innerHTML = `<td colspan="4" class="text-center py-4 text-gray-500">No analysis history yet.</td>`;
+              historyTableBody.appendChild(noDataRow);
+            } else {
+              // Add new rows to the top of the table (most recent first)
+              analysisHistory.slice().reverse().forEach(analysis => {
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${analysis.date}</td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <img src="${analysis.image}" alt="Sample Image" class="h-12 w-12 rounded-lg object-cover">
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                    ${analysis.bloodType}
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    ${analysis.confidence}%
+                  </td>
+                `;
+                historyTableBody.appendChild(newRow);
+              });
+            }
+        }
+        
+        // Function to update the dashboard stats
+        function updateDashboardStats() {
+          dashboardTotalAnalyses.textContent = analysisHistory.length;
+          if (analysisHistory.length > 0) {
+            dashboardRecentResult.textContent = analysisHistory[analysisHistory.length - 1].bloodType;
+          } else {
+            dashboardRecentResult.textContent = '--';
+          }
+        }
+
+        // Function to display content based on navigation
+        function showSection(targetId) {
+            // Hide all content sections
+            contentSections.forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Show the target section
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            // Update active link state
+            navLinks.forEach(navLink => navLink.classList.remove('active-nav'));
+            const activeLink = document.querySelector(`.nav-link[data-section="${targetId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active-nav');
+            }
+            
+            // Handle specific section initializations
+            if (targetId === 'history') {
+                updateHistoryTable();
+            } else if (targetId === 'result-page') {
+                const hasResults = analysisHistory.length > 0;
+                if(hasResults) {
+                    resultContent.classList.remove('hidden');
+                    noResultMessage.classList.add('hidden');
+                    // Rerender chart with latest data
+                    const latestResult = analysisHistory[analysisHistory.length - 1];
+                    resultBloodType.textContent = latestResult.bloodType;
+                    resultConfidence.textContent = `${latestResult.confidence}%`;
+                    renderChart(latestResult.classProbabilities);
+                } else {
+                    resultContent.classList.add('hidden');
+                    noResultMessage.classList.remove('hidden');
+                }
+            }
+        }
+
+        // Handles sidebar navigation
+        navLinks.forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = e.target.closest('a').getAttribute('data-section');
+            if (targetId) {
+              showSection(targetId);
+            }
+          });
+        });
+
+        // Event listener to show a preview of the selected image
+        imageUpload.addEventListener('change', (event) => {
+          const file = event.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              imagePreview.src = e.target.result;
+              imagePreview.classList.remove('hidden');
+              previewText.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+          } else {
+            imagePreview.classList.add('hidden');
+            previewText.classList.remove('hidden');
+            imagePreview.src = '#';
+          }
+        });
+
+        /**
+         * Simulates a model prediction based on the image filename.
+         * For a real app, this would be an API call to a backend server.
+         * @param {File} file The image file uploaded by the user.
+         * @returns {Object} A mock prediction result.
+         */
+        function simulatePrediction(file) {
+            const fileName = file.name.toLowerCase();
+            const bloodTypes = ['A+', 'B+', 'AB+', 'O+', 'A-', 'B-', 'AB-', 'O-'];
+            let predictedLabel = 'Unknown';
+            let confidence = (Math.random() * 20 + 80).toFixed(2); // Random confidence between 80-100%
+            let classProbabilities = {};
+            
+            // Initialize all probabilities to a low, random value
+            bloodTypes.forEach(type => {
+                classProbabilities[type] = Math.random() * 0.05;
+            });
+
+            // Deterministic prediction based on filename for testing purposes
+            if (fileName.includes('a_pos') || fileName.includes('a-pos') || fileName.includes('a-plus')) {
+                predictedLabel = 'A+';
+            } else if (fileName.includes('b_pos') || fileName.includes('b-pos') || fileName.includes('b-plus')) {
+                predictedLabel = 'B+';
+            } else if (fileName.includes('ab_pos') || fileName.includes('ab-pos') || fileName.includes('ab-plus')) {
+                predictedLabel = 'AB+';
+            } else if (fileName.includes('o_pos') || fileName.includes('o-pos') || fileName.includes('o-plus')) {
+                predictedLabel = 'O+';
+            } else if (fileName.includes('a_neg') || fileName.includes('a-neg') || fileName.includes('a-minus')) {
+                predictedLabel = 'A-';
+            } else if (fileName.includes('b_neg') || fileName.includes('b-neg') || fileName.includes('b-minus')) {
+                predictedLabel = 'B-';
+            } else if (fileName.includes('ab_neg') || fileName.includes('ab-neg') || fileName.includes('ab-minus')) {
+                predictedLabel = 'AB-';
+            } else if (fileName.includes('o_neg') || fileName.includes('o-neg') || fileName.includes('o-minus')) {
+                predictedLabel = 'O-';
+            }
+
+            // Set high probability for the predicted label
+            classProbabilities[predictedLabel] = parseFloat((Math.random() * 5 + 95).toFixed(2));
+            confidence = classProbabilities[predictedLabel].toFixed(2);
+            
+            // Normalize probabilities to sum to 100%
+            const totalProb = Object.values(classProbabilities).reduce((sum, val) => sum + val, 0);
+            for (const key in classProbabilities) {
+                classProbabilities[key] = parseFloat(((classProbabilities[key] / totalProb) * 100).toFixed(2));
+            }
+
+            return {
+                status: 'success',
+                predicted_label: predictedLabel,
+                confidence: parseFloat(confidence),
+                classProbabilities: classProbabilities
+            };
+        }
+
+        // Function to render the probability chart
+        function renderChart(data) {
+          const ctx = document.getElementById('probability-chart').getContext('2d');
+          const labels = Object.keys(data);
+          const values = Object.values(data);
+          const colors = [
+            'rgba(255, 99, 132, 0.6)', 'rgba(54, 162, 235, 0.6)', 'rgba(255, 206, 86, 0.6)', 'rgba(75, 192, 192, 0.6)',
+            'rgba(153, 102, 255, 0.6)', 'rgba(255, 159, 64, 0.6)', 'rgba(255, 99, 132, 0.6)', 'rgba(54, 162, 235, 0.6)'
+          ];
+          const borders = [
+            'rgba(255, 99, 132, 1)', 'rgba(54, 162, 235, 1)', 'rgba(255, 206, 86, 1)', 'rgba(75, 192, 192, 1)',
+            'rgba(153, 102, 255, 1)', 'rgba(255, 159, 64, 1)', 'rgba(255, 99, 132, 1)', 'rgba(54, 162, 235, 1)'
+          ];
+
+          if (probabilityChart) {
+            probabilityChart.destroy();
+          }
+
+          probabilityChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: labels,
+              datasets: [{
+                label: 'Confidence (%)',
+                data: values,
+                backgroundColor: colors,
+                borderColor: borders,
+                borderWidth: 1
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 100,
+                  title: {
+                    display: true,
+                    text: 'Probability (%)'
+                  }
+                }
+              },
+              plugins: {
+                legend: { display: false }
+              }
+            }
+          });
+        }
+
+        // Event listener for form submission
+        uploadForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+
+          const file = imageUpload.files[0];
+          if (!file) {
+            statusMessage.textContent = 'Please select an image to upload.';
+            statusMessage.classList.remove('text-green-700', 'text-blue-700');
+            statusMessage.classList.add('text-red-700');
+            return;
+          }
+
+          // Show processing message and loader
+          statusMessage.innerHTML = '<span class="loader mr-2"></span> Analyzing blood sample...';
+          statusMessage.classList.remove('text-red-700', 'text-green-700');
+          statusMessage.classList.add('text-blue-700');
+          detectButton.disabled = true;
+          detectButton.classList.add('opacity-50', 'cursor-not-allowed');
+
+          try {
+            // Simulate a delay for the model analysis
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // Get simulated prediction
+            const prediction = simulatePrediction(file);
+            const dataUrl = imagePreview.src;
+
+            if (prediction.status === 'success') {
+              // Update status message
+              statusMessage.innerHTML = `<i class="fas fa-check-circle text-green-500 mr-2"></i> Analysis complete! Predicted blood type is ${prediction.predicted_label}.`;
+              statusMessage.classList.remove('text-blue-700', 'text-red-700');
+              statusMessage.classList.add('text-green-700');
+
+              // Update the result page with the new data
+              resultBloodType.textContent = prediction.predicted_label;
+              resultConfidence.textContent = `${prediction.confidence.toFixed(2)}%`;
+              renderChart(prediction.classProbabilities);
+
+              // Add the result to history
+              analysisHistory.push({
+                date: new Date().toLocaleDateString(),
+                image: dataUrl,
+                bloodType: prediction.predicted_label,
+                confidence: prediction.confidence.toFixed(2)
+              });
+
+              // Update dashboard stats
+              updateDashboardStats();
+
+              // Switch to the result page automatically
+              showSection('result-page');
+
+            } else {
+              statusMessage.innerHTML = `<i class="fas fa-exclamation-circle text-red-500 mr-2"></i> Error: ${prediction.message}`;
+              statusMessage.classList.remove('text-blue-700', 'text-green-700');
+              statusMessage.classList.add('text-red-700');
+            }
+          } catch (error) {
+            console.error("Analysis failed:", error);
+            statusMessage.innerHTML = `<i class="fas fa-times-circle text-red-500 mr-2"></i> An unexpected error occurred. Please try again.`;
+            statusMessage.classList.remove('text-blue-700', 'text-green-700');
+            statusMessage.classList.add('text-red-700');
+          } finally {
+            // Re-enable the button
+            detectButton.disabled = false;
+            detectButton.classList.remove('opacity-50', 'cursor-not-allowed');
+          }
+        });
+
+        // Event listeners for color pickers
+        colorPickers.forEach(picker => {
+          picker.addEventListener('click', () => {
+            const color = picker.getAttribute('data-color');
+            document.body.style.backgroundColor = color;
+            localStorage.setItem('themeColor', color);
+          });
+        });
+
+        // Event listener for the new logout button
+        logoutButton.addEventListener('click', (e) => {
+          e.preventDefault();
+          showMessage('You have been logged out. Redirecting to login page...', 'success');
+          // In a real application, this would clear authentication tokens and redirect.
+          // For this self-contained demo, we'll simulate the redirection.
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 1500);
+        });
+
+        // Initial calls to set up the dashboard
+        initializeTheme();
+        initializeProfile();
+        updateDashboardStats();
+      });
+    </script>
+  </body>
+</html>
